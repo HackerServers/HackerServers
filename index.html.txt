@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HackerServers20</title>
+<meta name="description" content="Join HackerServers20 Minecraft server. Survival, creative, and fun. Live server status, player leaderboard, staff info, news, Discord community.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#f5f5f5;--text:#333;--card:#fff;--header:#1f1f1f;--accent:#ff9800;
+--owner:#e53935;--admin:#1e88e5;--mod:#43a047;--player:#757575;
+}
+body.dark{--bg:#121212;--text:#eee;--card:#1e1e1e;--header:#000;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Roboto,sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);transition:.3s;}
+header{background:var(--header);padding:18px;position:sticky;top:0;z-index:100;}
+nav{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+nav a{color:#fff;text-decoration:none;font-weight:bold;}
+nav a:hover{color:var(--accent);}
+.toggle{position:fixed;top:20px;right:20px;border:none;background:var(--accent);color:#fff;padding:10px;border-radius:50%;cursor:pointer;z-index:200;}
+.hero{text-align:center;padding:120px 20px;background:#222;color:#fff;position:relative;}
+.hero::after{content:'📢 Server Announcement: Join Now!';position:absolute;top:0;width:100%;background:var(--accent);color:#fff;text-align:center;padding:6px;}
+.btn{background:var(--accent);color:#fff;padding:14px 26px;border:none;border-radius:6px;font-weight:bold;margin:5px;cursor:pointer;}
+.section{padding:70px 20px;max-width:1100px;margin:auto;}
+.section h2{text-align:center;margin-bottom:30px;}
+.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.card{background:var(--card);padding:20px;border-radius:10px;width:260px;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.2);}
+.badge{display:inline-block;padding:4px 10px;border-radius:12px;color:#fff;font-size:12px;font-weight:bold;}
+.owner{background:var(--owner);}
+.admin{background:var(--admin);}
+.mod{background:var(--mod);}
+.player{background:var(--player);}
+.collapsible{background:var(--accent);color:#fff;cursor:pointer;padding:10px;border:none;text-align:left;width:100%;border-radius:6px;margin-bottom:5px;}
+.content{padding:0 10px;display:none;overflow:hidden;background:var(--card);border-radius:6px;margin-bottom:10px;}
+img.screenshot{width:100%;border-radius:6px;box-shadow:0 4px 6px rgba(0,0,0,.2);}
+footer{background:var(--header);color:#fff;text-align:center;padding:20px;}
+#toast{visibility:hidden;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:15px;border-radius:6px;z-index:999;}
+#toast.show{visibility:visible;}
+.status.online{color:green;font-weight:bold;}
+.status.offline{color:red;font-weight:bold;}
+ul.player-list{list-style:none;padding:0;}
+ul.player-list li{padding:5px 0;border-bottom:1px solid #ccc;}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleDark()">🌙</button>
+
+<header>
+<nav>
+<a href="#home">Home</a>
+<a href="#info">Server</a>
+<a href="#leaderboard">Leaderboard</a>
+<a href="#staff">Staff</a>
+<a href="#news">News</a>
+<a href="#gallery">Gallery</a>
+<a href="#rules">Rules</a>
+<a href="#discord">Discord</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>HackerServers20</h1>
+<p>IP: HackerServers20-CpuW.aternos.me</p>
+<button class="btn" onclick="copyIP()">Join Now</button>
+<button class="btn" onclick="copyIP()">Copy IP</button>
+<a class="btn" href="https://discord.com/channels/1462176882265952461/1462176882895356088" target="_blank">Join Discord</a>
+</section>
+
+<section class="section" id="info">
+<h2>Server Info</h2>
+<div class="cards">
+<div class="card"><h3>IP</h3><p>HackerServers20-CpuW.aternos.me</p></div>
+<div class="card"><h3>Status</h3><p id="status" class="status">Loading...</p></div>
+<div class="card"><h3>Players</h3><p id="players">0</p></div>
+<div class="card"><h3>Version</h3><p id="version">Loading...</p></div>
+</div>
+</section>
+
+<section class="section" id="leaderboard">
+<h2>Live Player Leaderboard</h2>
+<div class="cards">
+<div class="card">
+<ul class="player-list" id="player-list">
+<li>Loading players...</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="staff">
+<h2>Staff Team</h2>
+<div class="cards">
+<div class="card"><h3>Owner</h3><span class="badge owner">OWNER</span><p>YourName</p></div>
+<div class="card"><h3>Admin</h3><span class="badge admin">ADMIN</span><p>AdminName</p></div>
+<div class="card"><h3>Moderator</h3><span class="badge mod">MOD</span><p>ModName</p></div>
+</div>
+</section>
+
+<section class="section" id="news">
+<h2>News & Updates</h2>
+<div class="card">
+<h3>Server Launch 🚀</h3>
+<p>Welcome to HackerServers20! Have fun and invite friends.</p>
+</div>
+<div class="card">
+<h3>Rules Updated ⚠️</h3>
+<p>Be respectful, no cheating, and no griefing.</p>
+</div>
+</section>
+
+<section class="section" id="gallery">
+<h2>Gallery</h2>
+<div class="cards">
+<img class="screenshot" src="https://i.ibb.co/3dZtPfL/minecraft-blocks.png" alt="Screenshot 1">
+<img class="screenshot" src="https://i.ibb.co/3dZtPfL/minecraft-blocks.png" alt="Screenshot 2">
+<img class="screenshot" src="https://i.ibb.co/3dZtPfL/minecraft-blocks.png" alt="Screenshot 3">
+</div>
+</section>
+
+<section class="section" id="rules">
+<h2>Rules</h2>
+<button class="collapsible">1. Be Respectful</button>
+<div class="content"><p>No insulting or harassing other players.</p></div>
+<button class="collapsible">2. No Cheating</button>
+<div class="content"><p>No hacks, mods, or exploits.</p></div>
+<button class="collapsible">3. No Griefing</button>
+<div class="content"><p>Respect other players' builds.</p></div>
+</section>
+
+<section class="section" id="discord">
+<h2>Discord Community</h2>
+<div class="cards">
+<div class="card">
+<h3>Members Online</h3>
+<p id="discord-count">0</p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2026 HackerServers20</p>
+</footer>
+
+<div id="toast">IP copied!</div>
+
+<script>
+const serverIP="HackerServers20-CpuW.aternos.me";
+const discordServerID="1462176882265952461";
+
+/* Dark mode */
+function toggleDark(){
+document.body.classList.toggle("dark");
+localStorage.setItem("dark",document.body.classList.contains("dark"));
+}
+if(localStorage.getItem("dark")==="true")document.body.classList.add("dark");
+
+/* Copy IP */
+function copyIP(){
+navigator.clipboard.writeText(serverIP);
+let t=document.getElementById("toast");
+t.className="show";
+setTimeout(()=>t.className="",3000);
+}
+
+/* Collapsible rules */
+const coll = document.getElementsByClassName("collapsible");
+for(let i=0;i<coll.length;i++){
+coll[i].addEventListener("click",function(){
+this.classList.toggle("active");
+let content=this.nextElementSibling;
+content.style.display=(content.style.display==="block")?"none":"block";
+});
+}
+
+/* Animate counters */
+function animate(el,start,end){
+let cur=start;
+let step=Math.max(1,Math.floor(end/30));
+let int=setInterval(()=>{
+cur+=step;
+if(cur>=end){cur=end;clearInterval(int);}
+el.textContent=cur;
+},20);
+}
+
+/* Minecraft server status + leaderboard */
+fetch(`https://mcapi.us/server/status?ip=${serverIP}`)
+.then(r=>r.json())
+.then(d=>{
+document.getElementById("status").textContent=d.online?"Online":"Offline";
+document.getElementById("status").className=d.online?"status online":"status offline";
+document.getElementById("version").textContent=d.server?.name||"Unknown";
+if(d.players){
+animate(document.getElementById("players"),0,d.players.now);
+const list=document.getElementById("player-list");
+list.innerHTML="";
+if(d.players.sample){
+d.players.sample.forEach(p=>{
+let li=document.createElement("li");
+li.textContent=p.name;
+list.appendChild(li);
+});
+}else{
+let li=document.createElement("li");
+li.textContent="No players online";
+list.appendChild(li);
+}
+}
+});
+
+/* Discord member count */
+fetch(`https://discord.com/api/guilds/${discordServerID}/widget.json`)
+.then(r=>r.json())
+.then(d=>{
+animate(document.getElementById("discord-count"),0,d.presence_count);
+});
+</script>
+
+</body>
+</html>
